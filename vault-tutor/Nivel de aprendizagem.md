@@ -22,4 +22,4 @@ Só sobe de nível com evidência na conversa (ex.: explicou com as próprias pa
 | Mockito | Nenhum | Ainda não começou | 2026-12-12 |
 | MockMvc | Nenhum | Ainda não começou | 2026-12-12 |
 | Testcontainers / H2 | Nenhum | Ainda não começou | 2026-12-12 |
-| Git | Nenhum | Não assumido; perguntar antes de usar como conhecido | 2026-12-12 |
+| Git | Iniciante | Criou o repositório remoto, commitou e fez push do projeto; ainda precisa de apoio para os comandos | 2026-12-13 |

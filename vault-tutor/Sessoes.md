@@ -29,3 +29,9 @@ Formato:
 - Pendente: rodar `./mvnw spring-boot:run` na pasta do projeto e confirmar a linha `Started` no log (etapa 1).
 - Resolvido: etapa 1 concluída. Projeto gerado em `financesapp-backend/` e a aplicação subiu (linha `Started` apareceu). Spring Boot e Maven subiram para Iniciante.
 - Pendente: etapa 2 (git). Sobra um `financesapp-backend.zip` na raiz do projeto, a confirmar com o aluno.
+- Resolvido: etapa 2 concluída. Repositório remoto criado no GitHub (`daniloxn/FinancesApp`), push feito, zip removido. Verificado: `target/` está no `.gitignore`; `vault-tutor/` e `stitch_financeiro_premium_dark_mode/` foram versionados e enviados.
+- Atenção: branch local é `master` e a remota é `main`. Git sobe para Iniciante.
+- Pendente: etapa 3 (branch e pull request). Aluno deve escolher a primeira funcionalidade do backend.
+- Decisão: primeira funcionalidade = cadastrar um lançamento (ordem B: regras antes do login). Etapa 3 em andamento: primeiro alinhar a branch e definir as regras do lançamento.
+- Revisão do git (aluno pediu ajuda após possível erro): branch `master` renomeada para `main` (ok); commit local não enviado `04b0189 teste de branch` com `reademe.md` (nome com erro); remote se chama `main` em vez de `origin`; arquivo `gitignore` sem ponto solto na raiz; alterações de `vault-tutor/` ainda sem commit. Aguardando decisão do aluno sobre desfazer o commit de teste e corrigir os nomes.
+- Pergunta do aluno: começar pelo login? Aluno adicionou as telas `login` e `login desktop` na pasta do design. Tutor recomendou deixar a autenticação para depois das regras de negócio. Aguardando decisão e a escolha da primeira funcionalidade.
