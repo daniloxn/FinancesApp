@@ -1,0 +1,339 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrar Salário e Despesas (Desktop) — Vértice</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#101114',
+        'surface-secondary': '#1A1C20',
+        'surface-elevated': '#24272D',
+        'on-surface': '#F2F0F4',
+        'on-surface-muted': '#9CA3AF',
+        'on-surface-subtle': '#8A919E',
+        'outline': '#2B2E36',
+        'outline-subtle': '#1F2228',
+        'primary': '#34D399',
+        'on-primary': '#002114',
+        'primary-container': '#003825',
+        'on-primary-container': '#68FCBF',
+        'error': '#F87171',
+        'on-error': '#410006',
+        'error-container': '#3B1518',
+        'on-error-container': '#FFB3B0',
+        'warning': '#FBBF24',
+        'on-warning': '#261A00',
+        'warning-container': '#332609',
+        'on-warning-container': '#FFDF9F',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'progress-fill': '400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'progress-fill': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'progress-fill': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    .icon-filled {
+      font-variation-settings: 'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full bg-surface flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Desktop Sidebar (Shared Shell) -->
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-surface-secondary border-r border-outline-subtle p-gutter-xl flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-section">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-8 h-8 rounded-sm bg-primary-container flex items-center justify-center text-primary shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">change_history</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-none">Vértice</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted mt-1">Dezembro 2026</span>
+          </div>
+        </div>
+
+        <nav aria-label="Navegação principal" class="flex flex-col gap-gutter-xs">
+          <a href="../visao-geral-desktop/VisaoGeralDesktop.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-state-change font-label text-body-md font-medium">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">account_balance_wallet</span>
+            <span data-design-text-token="body-md">Visão geral</span>
+          </a>
+          <a href="../registrar-lancamento-desktop/RegistrarLancamentoDesktop.html" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded bg-surface-elevated text-primary font-label text-body-md font-medium">
+            <span class="material-symbols-outlined icon-filled text-headline-md" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="body-md">Lançar</span>
+          </a>
+          <a href="../limites-categoria-desktop/LimitesCategoriaDesktop.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-state-change font-label text-body-md font-medium">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">tune</span>
+            <span data-design-text-token="body-md">Limites</span>
+          </a>
+          <a href="../habitos-consumo-desktop/HabitosConsumoDesktop.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-state-change font-label text-body-md font-medium">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">monitoring</span>
+            <span data-design-text-token="body-md">Hábitos</span>
+          </a>
+        </nav>
+      </div>
+
+      <button id="toggle-privacy" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" aria-label="Ocultar valores" class="w-full flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded bg-surface border border-outline-subtle text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+        <span id="privacy-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">visibility</span>
+        <span id="privacy-label" data-design-text-token="body-sm" class="font-body text-body-sm">Ocultar valores</span>
+      </button>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-h-[1024px] bg-surface px-12 py-10" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="max-w-2xl mx-auto flex flex-col gap-gutter-xl">
+
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Novo lançamento</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Registre uma despesa mensal ou atualize seu salário líquido.</p>
+        </div>
+
+        <!-- COMPONENT: tabs-horizontal -->
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex flex-col gap-gutter-xl">
+          <div role="tablist" aria-label="Tipo de lançamento" class="grid grid-cols-2 gap-gutter-xs p-gutter-xs bg-surface-secondary border border-outline-subtle rounded max-w-sm">
+            <button role="tab" id="tab-expense" aria-selected="true" aria-controls="panel-expense" tabindex="0" class="py-gutter-sm px-gutter-md rounded-sm bg-surface-elevated text-on-surface font-label text-body-sm font-medium transition-colors duration-state-change">
+              <span data-design-text-token="body-sm">Despesa</span>
+            </button>
+            <button role="tab" id="tab-salary" aria-selected="false" aria-controls="panel-salary" tabindex="-1" class="py-gutter-sm px-gutter-md rounded-sm text-on-surface-muted font-label text-body-sm font-medium transition-colors duration-state-change hover:text-on-surface">
+              <span data-design-text-token="body-sm">Salário</span>
+            </button>
+          </div>
+
+          <!-- Expense Form Panel -->
+          <div role="tabpanel" id="panel-expense" aria-labelledby="tab-expense" tabindex="0" class="flex flex-col gap-gutter-xl">
+            <div class="bg-surface-secondary border border-outline-subtle rounded-md p-gutter-xl flex flex-col gap-gutter-xs">
+              <label for="expense-amount" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Valor da despesa</label>
+              <div class="flex items-baseline gap-gutter-sm">
+                <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface-muted">R$</span>
+                <input id="expense-amount" type="text" inputmode="decimal" value="148,50" class="w-full bg-transparent border-0 p-0 font-display text-display-lg text-on-surface tabular-nums focus:ring-0 focus:outline-none">
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Categoria</span>
+              <div class="grid grid-cols-3 gap-gutter-sm" id="category-pills">
+                <button type="button" data-cat="Alimentação" class="cat-pill flex items-center justify-center gap-gutter-xs py-gutter-md px-gutter-sm rounded bg-primary-container text-on-primary-container border border-primary font-label text-body-sm transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">restaurant</span>
+                  <span data-design-text-token="body-sm">Alimentação</span>
+                </button>
+                <button type="button" data-cat="Moradia" class="cat-pill flex items-center justify-center gap-gutter-xs py-gutter-md px-gutter-sm rounded bg-surface-secondary text-on-surface-muted border border-outline-subtle font-label text-body-sm hover:text-on-surface transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+                  <span data-design-text-token="body-sm">Moradia</span>
+                </button>
+                <button type="button" data-cat="Transporte" class="cat-pill flex items-center justify-center gap-gutter-xs py-gutter-md px-gutter-sm rounded bg-surface-secondary text-on-surface-muted border border-outline-subtle font-label text-body-sm hover:text-on-surface transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions_car</span>
+                  <span data-design-text-token="body-sm">Transporte</span>
+                </button>
+                <button type="button" data-cat="Lazer" class="cat-pill flex items-center justify-center gap-gutter-xs py-gutter-md px-gutter-sm rounded bg-surface-secondary text-on-surface-muted border border-outline-subtle font-label text-body-sm hover:text-on-surface transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">confirmation_number</span>
+                  <span data-design-text-token="body-sm">Lazer</span>
+                </button>
+                <button type="button" data-cat="Assinaturas" class="cat-pill flex items-center justify-center gap-gutter-xs py-gutter-md px-gutter-sm rounded bg-surface-secondary text-on-surface-muted border border-outline-subtle font-label text-body-sm hover:text-on-surface transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">subscriptions</span>
+                  <span data-design-text-token="body-sm">Assinaturas</span>
+                </button>
+                <button type="button" data-cat="Saúde" class="cat-pill flex items-center justify-center gap-gutter-xs py-gutter-md px-gutter-sm rounded bg-surface-secondary text-on-surface-muted border border-outline-subtle font-label text-body-sm hover:text-on-surface transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite</span>
+                  <span data-design-text-token="body-sm">Saúde</span>
+                </button>
+              </div>
+            </div>
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-sm w-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Descrição</span>
+              <input id="expense-desc" type="text" value="Almoço executivo" placeholder="Ex.: Mercado, Aluguel, Farmácia" class="w-full bg-surface-secondary border border-outline rounded px-gutter-lg py-gutter-md text-body-md text-on-surface placeholder:text-on-surface-subtle focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </label>
+
+            <div class="grid grid-cols-2 gap-gutter-md">
+              <div class="bg-surface-secondary border border-outline-subtle rounded px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Data</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">11 dez 2026</span>
+                </div>
+                <span class="material-symbols-outlined text-on-surface-muted text-title-md" aria-hidden="true">calendar_today</span>
+              </div>
+
+              <div class="bg-surface-secondary border border-outline-subtle rounded px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Pagamento</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Pix / Débito</span>
+                </div>
+                <span class="material-symbols-outlined text-on-surface-muted text-title-md" aria-hidden="true">expand_more</span>
+              </div>
+            </div>
+
+            <button id="save-expense-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center bg-primary text-on-primary font-label text-body-md font-semibold px-gutter-xl py-gutter-lg rounded transition-colors duration-state-change hover:opacity-90 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              <span data-design-text-token="body-md">Salvar despesa</span>
+            </button>
+          </div>
+
+          <!-- Salary Form Panel -->
+          <div role="tabpanel" id="panel-salary" aria-labelledby="tab-salary" tabindex="0" hidden class="flex flex-col gap-gutter-xl">
+            <div class="bg-surface-secondary border border-outline-subtle rounded-md p-gutter-xl flex flex-col gap-gutter-xs">
+              <label for="salary-amount" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Salário líquido mensal</label>
+              <div class="flex items-baseline gap-gutter-sm">
+                <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary">R$</span>
+                <input id="salary-amount" type="text" inputmode="decimal" value="7.800,00" class="w-full bg-transparent border-0 p-0 font-display text-display-lg text-primary tabular-nums focus:ring-0 focus:outline-none">
+              </div>
+            </div>
+
+            <label data-component-id="input-field-text-salary" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-sm w-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Fonte pagadora</span>
+              <input type="text" value="Salário Mensal CLT" placeholder="Ex.: Salário, Pró-labore, Freelance" class="w-full bg-surface-secondary border border-outline rounded px-gutter-lg py-gutter-md text-body-md text-on-surface placeholder:text-on-surface-subtle focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </label>
+
+            <div class="bg-surface-secondary border border-outline-subtle rounded-md divide-y divide-outline-subtle">
+              <div class="p-gutter-lg flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-col">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Dia do recebimento</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Usado para calcular o ciclo do mês</span>
+                </div>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Todo dia 05</span>
+              </div>
+              <div class="p-gutter-lg flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-col">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Repetir mensalmente</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Atualiza o orçamento automaticamente</span>
+                </div>
+                <span class="material-symbols-outlined icon-filled text-primary text-headline-lg" aria-hidden="true">toggle_on</span>
+              </div>
+            </div>
+
+            <button id="save-salary-btn" data-component-id="button-primary-salary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center bg-primary text-on-primary font-label text-body-md font-semibold px-gutter-xl py-gutter-lg rounded transition-colors duration-state-change hover:opacity-90 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              <span data-design-text-token="body-md">Registrar salário</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="save-feedback" hidden role="status" class="bg-primary-container border border-primary rounded-md p-gutter-lg flex items-center gap-gutter-md">
+          <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">check_circle</span>
+          <span id="save-feedback-text" data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary-container">Lançamento registrado no mês de dezembro.</span>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const tabExpense = document.getElementById('tab-expense');
+      const tabSalary = document.getElementById('tab-salary');
+      const panelExpense = document.getElementById('panel-expense');
+      const panelSalary = document.getElementById('panel-salary');
+      const feedback = document.getElementById('save-feedback');
+      const feedbackText = document.getElementById('save-feedback-text');
+
+      function selectTab(isExpense) {
+        tabExpense.setAttribute('aria-selected', isExpense ? 'true' : 'false');
+        tabSalary.setAttribute('aria-selected', isExpense ? 'false' : 'true');
+        tabExpense.className = isExpense
+          ? 'py-gutter-sm px-gutter-md rounded-sm bg-surface-elevated text-on-surface font-label text-body-sm font-medium transition-colors duration-state-change'
+          : 'py-gutter-sm px-gutter-md rounded-sm text-on-surface-muted font-label text-body-sm font-medium transition-colors duration-state-change hover:text-on-surface';
+        tabSalary.className = !isExpense
+          ? 'py-gutter-sm px-gutter-md rounded-sm bg-surface-elevated text-on-surface font-label text-body-sm font-medium transition-colors duration-state-change'
+          : 'py-gutter-sm px-gutter-md rounded-sm text-on-surface-muted font-label text-body-sm font-medium transition-colors duration-state-change hover:text-on-surface';
+        panelExpense.hidden = !isExpense;
+        panelSalary.hidden = isExpense;
+        feedback.hidden = true;
+      }
+
+      tabExpense.addEventListener('click', function () { selectTab(true); });
+      tabSalary.addEventListener('click', function () { selectTab(false); });
+
+      document.querySelectorAll('.cat-pill').forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          document.querySelectorAll('.cat-pill').forEach(function (p) {
+            p.className = 'cat-pill flex items-center justify-center gap-gutter-xs py-gutter-md px-gutter-sm rounded bg-surface-secondary text-on-surface-muted border border-outline-subtle font-label text-body-sm hover:text-on-surface transition-colors duration-state-change';
+          });
+          pill.className = 'cat-pill flex items-center justify-center gap-gutter-xs py-gutter-md px-gutter-sm rounded bg-primary-container text-on-primary-container border border-primary font-label text-body-sm transition-colors duration-state-change';
+        });
+      });
+
+      document.getElementById('save-expense-btn').addEventListener('click', function () {
+        const val = document.getElementById('expense-amount').value || '0,00';
+        feedbackText.textContent = 'Despesa de R$ ' + val + ' registrada em dezembro.';
+        feedback.hidden = false;
+      });
+
+      document.getElementById('save-salary-btn').addEventListener('click', function () {
+        const val = document.getElementById('salary-amount').value || '0,00';
+        feedbackText.textContent = 'Salário líquido de R$ ' + val + ' atualizado.';
+        feedback.hidden = false;
+      });
+    })();
+  </script>
+
+
+</body></html>

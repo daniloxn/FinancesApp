@@ -1,0 +1,350 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Histórico de Lançamentos (Desktop) — Vértice</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#101114',
+        'surface-secondary': '#1A1C20',
+        'surface-elevated': '#24272D',
+        'on-surface': '#F2F0F4',
+        'on-surface-muted': '#9CA3AF',
+        'on-surface-subtle': '#8A919E',
+        'outline': '#2B2E36',
+        'outline-subtle': '#1F2228',
+        'primary': '#34D399',
+        'on-primary': '#002114',
+        'primary-container': '#003825',
+        'on-primary-container': '#68FCBF',
+        'error': '#F87171',
+        'on-error': '#410006',
+        'error-container': '#3B1518',
+        'on-error-container': '#FFB3B0',
+        'warning': '#FBBF24',
+        'on-warning': '#261A00',
+        'warning-container': '#332609',
+        'on-warning-container': '#FFDF9F',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'progress-fill': '400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'progress-fill': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'progress-fill': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    .icon-filled {
+      font-variation-settings: 'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full bg-surface flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Desktop Sidebar (Shared Shell) -->
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-surface-secondary border-r border-outline-subtle p-gutter-xl flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-section">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-8 h-8 rounded-sm bg-primary-container flex items-center justify-center text-primary shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">change_history</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-none">Vértice</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted mt-1">Dezembro 2026</span>
+          </div>
+        </div>
+
+        <nav aria-label="Navegação principal" class="flex flex-col gap-gutter-xs">
+          <a href="../visao-geral-desktop/VisaoGeralDesktop.html" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded bg-surface-elevated text-primary font-label text-body-md font-medium">
+            <span class="material-symbols-outlined icon-filled text-headline-md" aria-hidden="true">account_balance_wallet</span>
+            <span data-design-text-token="body-md">Visão geral</span>
+          </a>
+          <a href="../registrar-lancamento-desktop/RegistrarLancamentoDesktop.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-state-change font-label text-body-md font-medium">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="body-md">Lançar</span>
+          </a>
+          <a href="../limites-categoria-desktop/LimitesCategoriaDesktop.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-state-change font-label text-body-md font-medium">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">tune</span>
+            <span data-design-text-token="body-md">Limites</span>
+          </a>
+          <a href="../habitos-consumo-desktop/HabitosConsumoDesktop.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-state-change font-label text-body-md font-medium">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">monitoring</span>
+            <span data-design-text-token="body-md">Hábitos</span>
+          </a>
+        </nav>
+      </div>
+
+      <button id="toggle-privacy" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" aria-label="Ocultar valores" class="w-full flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded bg-surface border border-outline-subtle text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+        <span id="privacy-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">visibility</span>
+        <span id="privacy-label" data-design-text-token="body-sm" class="font-body text-body-sm">Ocultar valores</span>
+      </button>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-h-[1024px] bg-surface px-12 py-10" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="max-w-4xl mx-auto flex flex-col gap-gutter-xl">
+
+        <!-- Contextual Back Header -->
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <a href="../visao-geral-desktop/VisaoGeralDesktop.html" aria-label="Voltar para Visão geral" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-secondary border border-outline-subtle text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+            </a>
+            <div class="flex flex-col">
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface leading-none">Histórico de lançamentos</h1>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted mt-1">Dezembro 2026</span>
+            </div>
+          </div>
+
+          <!-- Filter Tabs -->
+          <div role="tablist" aria-label="Filtro de tipo" class="grid grid-cols-3 gap-gutter-xs p-gutter-xs bg-surface-secondary border border-outline-subtle rounded w-72">
+            <button role="tab" data-filter="all" aria-selected="true" class="filter-tab py-gutter-sm px-gutter-sm rounded-sm bg-surface-elevated text-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Todos</span>
+            </button>
+            <button role="tab" data-filter="expense" aria-selected="false" class="filter-tab py-gutter-sm px-gutter-sm rounded-sm text-on-surface-muted font-label text-label-md hover:text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Despesas</span>
+            </button>
+            <button role="tab" data-filter="income" aria-selected="false" class="filter-tab py-gutter-sm px-gutter-sm rounded-sm text-on-surface-muted font-label text-label-md hover:text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Entradas</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Monthly Totals Strip -->
+        <section aria-label="Resumo de entradas e saídas" class="grid grid-cols-2 gap-gutter-lg">
+          <div class="bg-surface-secondary border border-outline-subtle rounded-md p-gutter-xl flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Entradas no mês</span>
+            <span data-sensitive data-value="+ R$ 7.800,00" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary tabular-nums">+ R$ 7.800,00</span>
+          </div>
+          <div class="bg-surface-secondary border border-outline-subtle rounded-md p-gutter-xl flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Saídas no mês</span>
+            <span data-sensitive data-value="- R$ 4.180,00" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">- R$ 4.180,00</span>
+          </div>
+        </section>
+
+        <!-- Grouped Transactions -->
+        <section aria-label="Lista de lançamentos" class="flex flex-col gap-gutter-xl">
+
+          <div class="tx-group flex flex-col gap-gutter-sm">
+            <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Hoje · 11 dez</h2>
+            <div class="bg-surface-secondary border border-outline-subtle rounded-md px-gutter-lg">
+              <ul class="flex flex-col divide-y divide-outline-subtle">
+                <li data-tx-type="expense" class="tx-row py-gutter-lg flex items-center justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-md">
+                    <div class="w-10 h-10 rounded-full bg-surface border border-outline-subtle flex items-center justify-center text-on-surface-muted shrink-0">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+                    </div>
+                    <div class="flex flex-col">
+                      <span data-design-text-token="body-md" class="font-body text-body-md font-medium text-on-surface">Supermercado Verdemar</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Alimentação · 14:20</span>
+                    </div>
+                  </div>
+                  <span data-sensitive data-value="- R$ 248,90" data-design-text-token="body-md" class="font-body text-body-md font-medium text-on-surface tabular-nums whitespace-nowrap">- R$ 248,90</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="tx-group flex flex-col gap-gutter-sm">
+            <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Ontem · 10 dez</h2>
+            <div class="bg-surface-secondary border border-outline-subtle rounded-md px-gutter-lg">
+              <ul class="flex flex-col divide-y divide-outline-subtle">
+                <li data-tx-type="expense" class="tx-row py-gutter-lg flex items-center justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-md">
+                    <div class="w-10 h-10 rounded-full bg-surface border border-outline-subtle flex items-center justify-center text-error shrink-0">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">confirmation_number</span>
+                    </div>
+                    <div class="flex flex-col">
+                      <span data-design-text-token="body-md" class="font-body text-body-md font-medium text-on-surface">Cinema &amp; Jantar</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Lazer · 21:15</span>
+                    </div>
+                  </div>
+                  <span data-sensitive data-value="- R$ 164,00" data-design-text-token="body-md" class="font-body text-body-md font-medium text-error tabular-nums whitespace-nowrap">- R$ 164,00</span>
+                </li>
+                <li data-tx-type="expense" class="tx-row py-gutter-lg flex items-center justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-md">
+                    <div class="w-10 h-10 rounded-full bg-surface border border-outline-subtle flex items-center justify-center text-on-surface-muted shrink-0">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">subscriptions</span>
+                    </div>
+                    <div class="flex flex-col">
+                      <span data-design-text-token="body-md" class="font-body text-body-md font-medium text-on-surface">Streaming &amp; Nuvem</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Assinaturas · 09:00</span>
+                    </div>
+                  </div>
+                  <span data-sensitive data-value="- R$ 129,90" data-design-text-token="body-md" class="font-body text-body-md font-medium text-on-surface tabular-nums whitespace-nowrap">- R$ 129,90</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="tx-group flex flex-col gap-gutter-sm">
+            <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">08 dez</h2>
+            <div class="bg-surface-secondary border border-outline-subtle rounded-md px-gutter-lg">
+              <ul class="flex flex-col divide-y divide-outline-subtle">
+                <li data-tx-type="expense" class="tx-row py-gutter-lg flex items-center justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-md">
+                    <div class="w-10 h-10 rounded-full bg-surface border border-outline-subtle flex items-center justify-center text-on-surface-muted shrink-0">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_gas_station</span>
+                    </div>
+                    <div class="flex flex-col">
+                      <span data-design-text-token="body-md" class="font-body text-body-md font-medium text-on-surface">Posto Ipiranga</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Transporte · 17:40</span>
+                    </div>
+                  </div>
+                  <span data-sensitive data-value="- R$ 180,00" data-design-text-token="body-md" class="font-body text-body-md font-medium text-on-surface tabular-nums whitespace-nowrap">- R$ 180,00</span>
+                </li>
+                <li data-tx-type="expense" class="tx-row py-gutter-lg flex items-center justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-md">
+                    <div class="w-10 h-10 rounded-full bg-surface border border-outline-subtle flex items-center justify-center text-on-surface-muted shrink-0">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+                    </div>
+                    <div class="flex flex-col">
+                      <span data-design-text-token="body-md" class="font-body text-body-md font-medium text-on-surface">Aluguel &amp; Condomínio</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Moradia · Débito automático</span>
+                    </div>
+                  </div>
+                  <span data-sensitive data-value="- R$ 1.850,00" data-design-text-token="body-md" class="font-body text-body-md font-medium text-on-surface tabular-nums whitespace-nowrap">- R$ 1.850,00</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="tx-group flex flex-col gap-gutter-sm">
+            <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">05 dez</h2>
+            <div class="bg-surface-secondary border border-outline-subtle rounded-md px-gutter-lg">
+              <ul class="flex flex-col divide-y divide-outline-subtle">
+                <li data-tx-type="income" class="tx-row py-gutter-lg flex items-center justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-md">
+                    <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-primary shrink-0">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">payments</span>
+                    </div>
+                    <div class="flex flex-col">
+                      <span data-design-text-token="body-md" class="font-body text-body-md font-medium text-on-surface">Salário Mensal</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Renda fixa · 08:12</span>
+                    </div>
+                  </div>
+                  <span data-sensitive data-value="+ R$ 7.800,00" data-design-text-token="body-md" class="font-body text-body-md font-medium text-primary tabular-nums whitespace-nowrap">+ R$ 7.800,00</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('toggle-privacy');
+      const icon = document.getElementById('privacy-icon');
+      const label = document.getElementById('privacy-label');
+      let hidden = false;
+      btn.addEventListener('click', function () {
+        hidden = !hidden;
+        icon.textContent = hidden ? 'visibility_off' : 'visibility';
+        label.textContent = hidden ? 'Mostrar valores' : 'Ocultar valores';
+        btn.setAttribute('aria-label', hidden ? 'Mostrar valores' : 'Ocultar valores');
+        document.querySelectorAll('[data-sensitive]').forEach(function (el) {
+          el.textContent = hidden ? 'R$ •••••' : el.getAttribute('data-value');
+        });
+      });
+
+      const tabs = document.querySelectorAll('.filter-tab');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const filter = tab.getAttribute('data-filter');
+          tabs.forEach(function (t) {
+            const active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.className = active
+              ? 'filter-tab py-gutter-sm px-gutter-sm rounded-sm bg-surface-elevated text-on-surface font-label text-label-md transition-colors duration-state-change'
+              : 'filter-tab py-gutter-sm px-gutter-sm rounded-sm text-on-surface-muted font-label text-label-md hover:text-on-surface transition-colors duration-state-change';
+          });
+          document.querySelectorAll('.tx-group').forEach(function (group) {
+            let visibleCount = 0;
+            group.querySelectorAll('.tx-row').forEach(function (row) {
+              const match = filter === 'all' || row.getAttribute('data-tx-type') === filter;
+              row.hidden = !match;
+              if (match) visibleCount++;
+            });
+            group.hidden = visibleCount === 0;
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

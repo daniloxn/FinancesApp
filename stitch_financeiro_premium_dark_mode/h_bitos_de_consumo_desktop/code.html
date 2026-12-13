@@ -1,0 +1,346 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hábitos de Consumo (Desktop) — Vértice</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#101114',
+        'surface-secondary': '#1A1C20',
+        'surface-elevated': '#24272D',
+        'on-surface': '#F2F0F4',
+        'on-surface-muted': '#9CA3AF',
+        'on-surface-subtle': '#8A919E',
+        'outline': '#2B2E36',
+        'outline-subtle': '#1F2228',
+        'primary': '#34D399',
+        'on-primary': '#002114',
+        'primary-container': '#003825',
+        'on-primary-container': '#68FCBF',
+        'error': '#F87171',
+        'on-error': '#410006',
+        'error-container': '#3B1518',
+        'on-error-container': '#FFB3B0',
+        'warning': '#FBBF24',
+        'on-warning': '#261A00',
+        'warning-container': '#332609',
+        'on-warning-container': '#FFDF9F',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'progress-fill': '400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'progress-fill': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'progress-fill': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    .icon-filled {
+      font-variation-settings: 'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full bg-surface flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Desktop Sidebar (Shared Shell) -->
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-surface-secondary border-r border-outline-subtle p-gutter-xl flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-section">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-8 h-8 rounded-sm bg-primary-container flex items-center justify-center text-primary shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">change_history</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-none">Vértice</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted mt-1">Dezembro 2026</span>
+          </div>
+        </div>
+
+        <nav aria-label="Navegação principal" class="flex flex-col gap-gutter-xs">
+          <a href="../visao-geral-desktop/VisaoGeralDesktop.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-state-change font-label text-body-md font-medium">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">account_balance_wallet</span>
+            <span data-design-text-token="body-md">Visão geral</span>
+          </a>
+          <a href="../registrar-lancamento-desktop/RegistrarLancamentoDesktop.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-state-change font-label text-body-md font-medium">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="body-md">Lançar</span>
+          </a>
+          <a href="../limites-categoria-desktop/LimitesCategoriaDesktop.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-state-change font-label text-body-md font-medium">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">tune</span>
+            <span data-design-text-token="body-md">Limites</span>
+          </a>
+          <a href="../habitos-consumo-desktop/HabitosConsumoDesktop.html" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded bg-surface-elevated text-primary font-label text-body-md font-medium">
+            <span class="material-symbols-outlined icon-filled text-headline-md" aria-hidden="true">monitoring</span>
+            <span data-design-text-token="body-md">Hábitos</span>
+          </a>
+        </nav>
+      </div>
+
+      <button id="toggle-privacy" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" aria-label="Ocultar valores" class="w-full flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded bg-surface border border-outline-subtle text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+        <span id="privacy-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">visibility</span>
+        <span id="privacy-label" data-design-text-token="body-sm" class="font-body text-body-sm">Ocultar valores</span>
+      </button>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-h-[1024px] bg-surface px-12 py-10" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="max-w-5xl mx-auto flex flex-col gap-section">
+
+        <!-- Period Header & Tabs -->
+        <section class="flex items-end justify-between gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-md">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Média mensal de gastos</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary bg-primary-container px-gutter-sm py-gutter-xs rounded-full">-4,8% vs nov</span>
+            </div>
+            <h1 data-sensitive data-value="R$ 4.390,00" data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface tabular-nums">R$ 4.390,00</h1>
+          </div>
+
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-72">
+            <div role="tablist" aria-label="Período de análise" class="grid grid-cols-2 gap-gutter-xs p-gutter-xs bg-surface-secondary border border-outline-subtle rounded">
+              <button role="tab" id="tab-6m" aria-selected="true" aria-controls="panel-6m" tabindex="0" class="py-gutter-sm px-gutter-md rounded-sm bg-surface-elevated text-on-surface font-label text-body-sm font-medium transition-colors duration-state-change">
+                <span data-design-text-token="body-sm">Últimos 6 meses</span>
+              </button>
+              <button role="tab" id="tab-month" aria-selected="false" aria-controls="panel-month" tabindex="-1" class="py-gutter-sm px-gutter-md rounded-sm text-on-surface-muted font-label text-body-sm font-medium transition-colors duration-state-change hover:text-on-surface">
+                <span data-design-text-token="body-sm">Semanal (dez)</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Charts 2-Column Row -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+          <!-- Evolution Chart -->
+          <div class="lg:col-span-7 bg-surface-secondary border border-outline-subtle rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Evolução do consumo</h2>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Jul – Dez</span>
+            </div>
+
+            <div id="panel-6m" role="tabpanel" aria-labelledby="tab-6m">
+              <svg viewBox="0 0 420 160" class="w-full h-44 overflow-visible" role="img" aria-label="Gráfico de evolução mensal de despesas de julho a dezembro">
+                <line x1="0" y1="25" x2="420" y2="25" stroke="#24272D" stroke-width="1"></line>
+                <line x1="0" y1="75" x2="420" y2="75" stroke="#24272D" stroke-width="1" stroke-dasharray="4 4"></line>
+                <line x1="0" y1="125" x2="420" y2="125" stroke="#24272D" stroke-width="1"></line>
+
+                <path d="M 24 84 C 64 74, 84 64, 100 64 C 116 64, 156 92, 176 92 C 196 92, 232 50, 252 50 C 272 50, 308 58, 328 58 C 348 58, 380 72, 396 72 L 396 125 L 24 125 Z" fill="#34D399" fill-opacity="0.08"></path>
+                <path d="M 24 84 C 64 74, 84 64, 100 64 C 116 64, 156 92, 176 92 C 196 92, 232 50, 252 50 C 272 50, 308 58, 328 58 C 348 58, 380 72, 396 72" fill="none" stroke="#34D399" stroke-width="2.5" stroke-linecap="round"></path>
+
+                <circle cx="24" cy="84" r="4" fill="#1A1C20" stroke="#34D399" stroke-width="2"></circle>
+                <circle cx="100" cy="64" r="4" fill="#1A1C20" stroke="#34D399" stroke-width="2"></circle>
+                <circle cx="176" cy="92" r="4" fill="#1A1C20" stroke="#34D399" stroke-width="2"></circle>
+                <circle cx="252" cy="50" r="4" fill="#1A1C20" stroke="#FBBF24" stroke-width="2"></circle>
+                <circle cx="328" cy="58" r="4" fill="#1A1C20" stroke="#34D399" stroke-width="2"></circle>
+                <circle cx="396" cy="72" r="5" fill="#34D399" stroke="#101114" stroke-width="2"></circle>
+
+                <text x="24" y="148" text-anchor="middle" fill="#9CA3AF" font-size="12" font-family="Inter, sans-serif">Jul</text>
+                <text x="100" y="148" text-anchor="middle" fill="#9CA3AF" font-size="12" font-family="Inter, sans-serif">Ago</text>
+                <text x="176" y="148" text-anchor="middle" fill="#9CA3AF" font-size="12" font-family="Inter, sans-serif">Set</text>
+                <text x="252" y="148" text-anchor="middle" fill="#9CA3AF" font-size="12" font-family="Inter, sans-serif">Out</text>
+                <text x="328" y="148" text-anchor="middle" fill="#9CA3AF" font-size="12" font-family="Inter, sans-serif">Nov</text>
+                <text x="396" y="148" text-anchor="middle" fill="#F2F0F4" font-size="12" font-weight="600" font-family="Inter, sans-serif">Dez</text>
+              </svg>
+            </div>
+
+            <div id="panel-month" role="tabpanel" aria-labelledby="tab-month" hidden>
+              <svg viewBox="0 0 420 160" class="w-full h-44 overflow-visible" role="img" aria-label="Gráfico semanal de despesas em dezembro">
+                <line x1="0" y1="25" x2="420" y2="25" stroke="#24272D" stroke-width="1"></line>
+                <line x1="0" y1="75" x2="420" y2="75" stroke="#24272D" stroke-width="1" stroke-dasharray="4 4"></line>
+                <line x1="0" y1="125" x2="420" y2="125" stroke="#24272D" stroke-width="1"></line>
+
+                <rect x="44" y="46" width="38" height="79" rx="6" fill="#34D399"></rect>
+                <rect x="142" y="60" width="38" height="65" rx="6" fill="#34D399"></rect>
+                <rect x="240" y="76" width="38" height="49" rx="6" fill="#24272D"></rect>
+                <rect x="338" y="86" width="38" height="39" rx="6" fill="#24272D"></rect>
+
+                <text x="63" y="148" text-anchor="middle" fill="#9CA3AF" font-size="12" font-family="Inter, sans-serif">Sem 1</text>
+                <text x="161" y="148" text-anchor="middle" fill="#F2F0F4" font-size="12" font-weight="600" font-family="Inter, sans-serif">Sem 2</text>
+                <text x="259" y="148" text-anchor="middle" fill="#9CA3AF" font-size="12" font-family="Inter, sans-serif">Sem 3</text>
+                <text x="357" y="148" text-anchor="middle" fill="#9CA3AF" font-size="12" font-family="Inter, sans-serif">Sem 4</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Category Distribution Donut -->
+          <div class="lg:col-span-5 bg-surface-secondary border border-outline-subtle rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Distribuição por categoria</h2>
+
+            <div class="flex items-center gap-gutter-xl">
+              <div class="relative w-32 h-32 shrink-0 flex items-center justify-center">
+                <svg viewBox="0 0 100 100" class="w-full h-full -rotate-90" role="img" aria-label="Distribuição de gastos por categoria">
+                  <circle cx="50" cy="50" r="40" fill="none" stroke="#24272D" stroke-width="10"></circle>
+                  <circle cx="50" cy="50" r="40" fill="none" stroke="#34D399" stroke-width="10" stroke-dasharray="110.6 251.3" stroke-dashoffset="0" stroke-linecap="butt"></circle>
+                  <circle cx="50" cy="50" r="40" fill="none" stroke="#FBBF24" stroke-width="10" stroke-dasharray="62.8 251.3" stroke-dashoffset="-112.6" stroke-linecap="butt"></circle>
+                  <circle cx="50" cy="50" r="40" fill="none" stroke="#F87171" stroke-width="10" stroke-dasharray="32.7 251.3" stroke-dashoffset="-177.4" stroke-linecap="butt"></circle>
+                  <circle cx="50" cy="50" r="40" fill="none" stroke="#9CA3AF" stroke-width="10" stroke-dasharray="41.2 251.3" stroke-dashoffset="-212.1" stroke-linecap="butt"></circle>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Total</span>
+                  <span data-sensitive data-value="R$ 4,18k" data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-on-surface tabular-nums">R$ 4,18k</span>
+                </div>
+              </div>
+
+              <ul class="flex-1 flex flex-col gap-gutter-md">
+                <li class="flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="w-2.5 h-2.5 rounded-full bg-primary shrink-0"></span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Moradia</span>
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">44%</span>
+                </li>
+                <li class="flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="w-2.5 h-2.5 rounded-full bg-warning shrink-0"></span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Alimentação</span>
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">25%</span>
+                </li>
+                <li class="flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="w-2.5 h-2.5 rounded-full bg-error shrink-0"></span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Lazer</span>
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">13%</span>
+                </li>
+                <li class="flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="w-2.5 h-2.5 rounded-full bg-on-surface-muted shrink-0"></span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Outros</span>
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">18%</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Behavioral Insights -->
+        <section aria-labelledby="insights-heading" class="flex flex-col gap-gutter-md">
+          <h2 id="insights-heading" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Padrões observados</h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+            <div class="h-full bg-surface-secondary border border-outline-subtle rounded-md p-gutter-xl flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-warning text-headline-md mt-0.5" aria-hidden="true">schedule</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">Finais de semana concentram <span class="text-on-surface font-medium">44%</span> dos gastos variáveis em Lazer e Alimentação.</p>
+            </div>
+            <div class="h-full bg-surface-secondary border border-outline-subtle rounded-md p-gutter-xl flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-primary text-headline-md mt-0.5" aria-hidden="true">trending_down</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">Mantendo o ritmo atual, você encerrará dezembro com <span data-sensitive data-value="R$ 1.980,00" class="text-primary font-medium tabular-nums">R$ 1.980,00</span> de reserva líquida.</p>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('toggle-privacy');
+      const icon = document.getElementById('privacy-icon');
+      const label = document.getElementById('privacy-label');
+      let hidden = false;
+      btn.addEventListener('click', function () {
+        hidden = !hidden;
+        icon.textContent = hidden ? 'visibility_off' : 'visibility';
+        label.textContent = hidden ? 'Mostrar valores' : 'Ocultar valores';
+        btn.setAttribute('aria-label', hidden ? 'Mostrar valores' : 'Ocultar valores');
+        document.querySelectorAll('[data-sensitive]').forEach(function (el) {
+          el.textContent = hidden ? 'R$ •••••' : el.getAttribute('data-value');
+        });
+      });
+
+      const tab6m = document.getElementById('tab-6m');
+      const tabMonth = document.getElementById('tab-month');
+      const panel6m = document.getElementById('panel-6m');
+      const panelMonth = document.getElementById('panel-month');
+
+      function selectPeriod(is6m) {
+        tab6m.setAttribute('aria-selected', is6m ? 'true' : 'false');
+        tabMonth.setAttribute('aria-selected', is6m ? 'false' : 'true');
+        tab6m.className = is6m
+          ? 'py-gutter-sm px-gutter-md rounded-sm bg-surface-elevated text-on-surface font-label text-body-sm font-medium transition-colors duration-state-change'
+          : 'py-gutter-sm px-gutter-md rounded-sm text-on-surface-muted font-label text-body-sm font-medium transition-colors duration-state-change hover:text-on-surface';
+        tabMonth.className = !is6m
+          ? 'py-gutter-sm px-gutter-md rounded-sm bg-surface-elevated text-on-surface font-label text-body-sm font-medium transition-colors duration-state-change'
+          : 'py-gutter-sm px-gutter-md rounded-sm text-on-surface-muted font-label text-body-sm font-medium transition-colors duration-state-change hover:text-on-surface';
+        panel6m.hidden = !is6m;
+        panelMonth.hidden = is6m;
+      }
+
+      tab6m.addEventListener('click', function () { selectPeriod(true); });
+      tabMonth.addEventListener('click', function () { selectPeriod(false); });
+    })();
+  </script>
+
+
+</body></html>
